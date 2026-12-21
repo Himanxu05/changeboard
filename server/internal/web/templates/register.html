@@ -1,0 +1,20 @@
+{{define "content"}}
+<form class="card narrow" method="post" action="/register">
+  <h2>Create account</h2>
+  <label>
+    Name
+    <input name="name" type="text" value="{{.Name}}" required />
+  </label>
+  <label>
+    Email
+    <input name="email" type="email" value="{{.Email}}" required />
+  </label>
+  <label>
+    Password (min 8 chars)
+    <input name="password" type="password" minlength="8" required />
+  </label>
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+  <button type="submit">Register</button>
+  <p class="muted">Already have an account? <a href="/login">Sign in</a></p>
+</form>
+{{end}}

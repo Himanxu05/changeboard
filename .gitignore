@@ -1,5 +1,3 @@
 server/bin/
-web/node_modules/
-web/dist/
 .env
 *.log

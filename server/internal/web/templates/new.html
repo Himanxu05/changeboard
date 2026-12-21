@@ -1,0 +1,41 @@
+{{define "content"}}
+<form class="card" method="post" action="/changes/new">
+  <h2>New change request</h2>
+  <label>
+    Title
+    <input name="title" required minlength="3" maxlength="200" />
+  </label>
+  <label>
+    Affected system
+    <input name="system" required maxlength="100" />
+  </label>
+  <label>
+    Risk
+    <select name="risk">
+      <option value="low">low (1 approval)</option>
+      <option value="medium">medium (1 approval)</option>
+      <option value="high">high (2 approvals)</option>
+    </select>
+  </label>
+  <label>
+    Description
+    <textarea name="description" required maxlength="5000"></textarea>
+  </label>
+  <label>
+    Rollback plan
+    <textarea name="rollbackPlan" required maxlength="5000"></textarea>
+  </label>
+  <div class="row">
+    <label>
+      Window start (UTC)
+      <input type="datetime-local" name="windowStart" value="{{.WindowStart}}" required />
+    </label>
+    <label>
+      Window end (UTC)
+      <input type="datetime-local" name="windowEnd" value="{{.WindowEnd}}" required />
+    </label>
+  </div>
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+  <button type="submit">Create draft</button>
+</form>
+{{end}}

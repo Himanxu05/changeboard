@@ -1,0 +1,28 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.Title}} — ChangeBoard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">ChangeBoard</a>
+      <nav>
+        {{if .User}}
+          <span>{{.User.Name}} ({{.User.Role}})</span>
+          <a href="/changes/new">New change</a>
+          <form method="post" action="/logout"><button class="secondary" type="submit">Sign out</button></form>
+        {{else}}
+          <a href="/login">Sign in</a>
+          <a href="/register">Register</a>
+        {{end}}
+      </nav>
+    </header>
+    <main>
+      {{template "content" .}}
+    </main>
+  </body>
+</html>
+{{end}}

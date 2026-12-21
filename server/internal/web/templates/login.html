@@ -1,0 +1,17 @@
+{{define "content"}}
+<form class="card narrow" method="post" action="/login">
+  <h2>Sign in</h2>
+  <label>
+    Email
+    <input name="email" type="email" value="{{.Email}}" required />
+  </label>
+  <label>
+    Password
+    <input name="password" type="password" value="" required />
+  </label>
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+  <button type="submit">Sign in</button>
+  <p class="muted">Demo users: dev@, approver1@, approver2@, admin@example.com / password123</p>
+  <p class="muted">Need an account? <a href="/register">Register</a></p>
+</form>
+{{end}}

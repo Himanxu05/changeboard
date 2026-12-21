@@ -1,0 +1,43 @@
+{{define "content"}}
+<div class="card">
+  <div class="toolbar">
+    <h2>{{.Change.Title}}</h2>
+    <span class="status status-{{.Change.Status}}">{{.Change.Status}}</span>
+  </div>
+  <dl>
+    <dt>System</dt>
+    <dd>{{.Change.System}}</dd>
+    <dt>Risk</dt>
+    <dd class="risk-{{.Change.Risk}}">{{.Change.Risk}} — approvals {{len .Change.Approvals}}/{{.Change.RequiredApprovals}}</dd>
+    <dt>Window (UTC)</dt>
+    <dd>{{fmtTime .Change.WindowStart}} → {{fmtTime .Change.WindowEnd}}</dd>
+    <dt>Requester</dt>
+    <dd>{{.Change.Owner.Name}}</dd>
+    <dt>Description</dt>
+    <dd class="pre">{{.Change.Description}}</dd>
+    <dt>Rollback plan</dt>
+    <dd class="pre">{{.Change.RollbackPlan}}</dd>
+  </dl>
+
+  {{if .Change.AllowedActions}}
+    <form class="actions" method="post" action="/changes/{{.Change.ID}}/actions">
+      <textarea name="comment" placeholder="Comment (required to reject or mark failed)"></textarea>
+      <div class="action-buttons">
+        {{range .Change.AllowedActions}}
+          <button type="submit" name="action" value="{{.}}" class="{{if or (eq (printf "%s" .) "reject") (eq (printf "%s" .) "fail") (eq (printf "%s" .) "cancel")}}danger{{end}}">{{.}}</button>
+        {{end}}
+      </div>
+    </form>
+  {{end}}
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+
+  <h3>Audit trail</h3>
+  <ol class="history">
+    {{range .Change.History}}
+      <li>
+        <strong>{{.Action}}</strong> {{if .From}}{{.From}} → {{end}}{{.To}} by {{.By.Name}} at {{fmtTime .At}}{{if .Comment}} — <em>“{{.Comment}}”</em>{{end}}
+      </li>
+    {{end}}
+  </ol>
+</div>
+{{end}}

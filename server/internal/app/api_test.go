@@ -357,4 +357,19 @@ func TestAPI(t *testing.T) {
 			t.Fatalf("unexpected mine: %+v", mine.Items)
 		}
 	})
+
+	t.Run("serves Go html/template web UI without npm", func(t *testing.T) {
+		loginRec := e.do(http.MethodGet, "/login", "", nil)
+		if loginRec.Code != http.StatusOK || !bytes.Contains(loginRec.Body.Bytes(), []byte("Sign in")) {
+			t.Fatalf("expected login HTML page, got %d", loginRec.Code)
+		}
+		cssRec := e.do(http.MethodGet, "/static/styles.css", "", nil)
+		if cssRec.Code != http.StatusOK {
+			t.Fatalf("expected embedded CSS 200, got %d", cssRec.Code)
+		}
+		homeRec := e.do(http.MethodGet, "/", "", nil)
+		if homeRec.Code != http.StatusSeeOther {
+			t.Fatalf("expected unauthenticated redirect to /login, got %d", homeRec.Code)
+		}
+	})
 }

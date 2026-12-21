@@ -1,0 +1,49 @@
+{{define "content"}}
+<div>
+  <div class="toolbar">
+    <h2>Change requests</h2>
+    <form class="filter-form" method="get" action="/">
+      <select name="status">
+        <option value="">All statuses</option>
+        {{range .Statuses}}
+          <option value="{{.}}" {{if eq (printf "%s" .) $.StatusFilter}}selected{{end}}>{{.}}</option>
+        {{end}}
+      </select>
+      <label style="flex-direction:row;align-items:center;gap:4px;font-weight:400;">
+        <input type="checkbox" name="mine" value="true" {{if .Mine}}checked{{end}} /> Mine
+      </label>
+      <button class="secondary" type="submit">Filter</button>
+    </form>
+    <a class="button" href="/changes/new">New change</a>
+  </div>
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>System</th>
+        <th>Risk</th>
+        <th>Status</th>
+        <th>Owner</th>
+        <th>Window start</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Items}}
+        <tr>
+          <td><a href="/changes/{{.ID}}">{{.Title}}</a></td>
+          <td>{{.System}}</td>
+          <td class="risk-{{.Risk}}">{{.Risk}}</td>
+          <td><span class="status status-{{.Status}}">{{.Status}}</span></td>
+          <td>{{.Owner.Name}}</td>
+          <td>{{fmtTime .WindowStart}}</td>
+        </tr>
+      {{end}}
+    </tbody>
+  </table>
+  {{if not .Items}}<p class="muted">No changes yet.</p>{{end}}
+  {{if .NextCursor}}
+    <a class="button secondary" href="/?limit=20&amp;cursor={{.NextCursor}}{{if .StatusFilter}}&amp;status={{.StatusFilter}}{{end}}{{if .Mine}}&amp;mine=true{{end}}">Next page</a>
+  {{end}}
+</div>
+{{end}}

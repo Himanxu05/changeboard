@@ -10,6 +10,7 @@ import (
 	"github.com/Himanxu05/changeboard/server/internal/config"
 	"github.com/Himanxu05/changeboard/server/internal/httpx"
 	"github.com/Himanxu05/changeboard/server/internal/users"
+	"github.com/Himanxu05/changeboard/server/internal/web"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
@@ -36,6 +37,7 @@ func New(client *mongo.Client, db *mongo.Database, cfg config.Config) http.Handl
 	auth.RegisterRoutes(mux, usersCol, tokens, loginLimiter)
 	users.RegisterRoutes(mux, usersCol, tokens.RequireRole(users.RoleAdmin))
 	changes.RegisterRoutes(mux, svc, tokens.RequireAuth)
+	web.RegisterRoutes(mux, usersCol, svc, tokens)
 
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, _ *http.Request) {
 		httpx.WriteJSON(w, http.StatusNotFound, map[string]string{"error": "Not found"})
