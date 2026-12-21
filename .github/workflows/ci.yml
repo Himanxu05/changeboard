@@ -17,17 +17,15 @@ jobs:
         working-directory: server
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-go@v5
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: server/package-lock.json
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+          go-version: "1.26"
+      - run: go vet ./...
+      - run: go test -race -v ./...
         env:
           MONGO_URL: mongodb://localhost:27017/changeboard_test
-      - run: npm run build
+      - run: go build -o bin/changeboard-api ./cmd/api
+      - run: go build -o bin/changeboard-seed ./cmd/seed
 
   web:
     runs-on: ubuntu-latest
